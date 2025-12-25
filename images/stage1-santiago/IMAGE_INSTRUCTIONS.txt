@@ -1,0 +1,8 @@
+Please save your Awasi Mendoza images with these exact filenames:
+
+1. awasi-mendoza-vineyard-dining.jpg - Outdoor dining scene with long table and string lights
+2. awasi-mendoza-fireplace-dining.jpg - Cozy patio with adobe fireplace and dining table
+3. awasi-mendoza-fire-pit-path.jpg - Path with fire pits and mountains
+4. awasi-mendoza-building.jpg - Organically shaped adobe building architecture
+
+Save all images in this directory: images/stage1-santiago/

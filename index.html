@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A journey through Patagonia - Santiago, Torres del Paine, and unforgettable adventures">
+    <title>Horseback thru Torres del Paine | Mar 25</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lora:wght@400;600&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="present-wrapper.css">
+</head>
+<body>
+    <!-- Christmas Present Wrapper -->
+    <div id="presentWrapper" class="present-wrapper">
+        <div class="wrapping-paper">
+            <div class="ribbon ribbon-horizontal"></div>
+            <div class="ribbon ribbon-vertical"></div>
+            <div class="bow"></div>
+            <div class="unwrap-hint">
+                <p>Tap to unwrap your gift</p>
+                <span class="tap-icon">👆</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">Horseback thru Torres del Paine</div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#journey" class="nav-link">Journey</a></li>
+                <li><a href="#flight" class="nav-link">Flight</a></li>
+                <li><a href="#santiago" class="nav-link">Santiago</a></li>
+                <li><a href="#horseback" class="nav-link">Adventure</a></li>
+                <li><a href="#explora" class="nav-link">Explora</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Horseback thru Torres del Paine</h1>
+            <p class="hero-subtitle">Santiago and Torres del Paine</p>
+            <p class="hero-dates">March 9 – 16, 2025</p>
+            <div class="scroll-indicator">
+                <span>Scroll to explore</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M19 12l-7 7-7-7"/>
+                </svg>
+            </div>
+        </div>
+        <div class="hero-image" style="background-image: url('images/stage2-horseback/nomad-riders-peaks.jpeg');"></div>
+    </section>
+
+    <!-- Flight Section -->
+    <section id="flight" class="stage-section flight-section">
+        <div class="stage-hero">
+            <div class="stage-image" style="background-image: url('images/flight/first-class-seats.jpeg');">
+                <div class="stage-overlay">
+                    <div class="stage-content">
+                        <span class="stage-label">Flight</span>
+                        <h2 class="stage-title">First Class Flight</h2>
+                        <p class="stage-description">
+                            DCA to Dallas to Santiago. Lie-flat seats.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stage 1: Santiago / Awasi -->
+    <section id="santiago" class="stage-section">
+        <div class="stage-hero">
+            <div class="stage-image" style="background-image: url('images/stage1-santiago/Awasi-home1.jpeg');">
+                <div class="stage-overlay">
+                    <div class="stage-content">
+                        <span class="stage-label">Stage 1</span>
+                        <h2 class="stage-title">Santiago, Chile</h2>
+                        <p class="stage-location">
+                            <a href="https://awasi.com/mendoza" target="_blank" rel="noopener noreferrer" class="location-link">Awasi Mendoza</a>
+                        </p>
+                        <p class="stage-dates">March 9 – 12, 2025</p>
+                        <p class="stage-description">
+                            Stay in a private villa in a vineyard at the foothills of the Andes
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stage-gallery">
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/stage1-santiago/awasi-mendoza-fireplace-dining.jpeg" alt="Romantic outdoor dining with fireplace at Awasi Mendoza" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/stage1-santiago/awasi-mendoza-fire-pit-path.jpeg" alt="Fire pit path at Awasi Mendoza" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/stage1-santiago/awasi-mendoza-building.jpeg" alt="Awasi Mendoza architecture" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stage 2: Horseback Riding Expedition -->
+    <section id="horseback" class="stage-section">
+        <div class="stage-hero">
+            <div class="stage-image" style="background-image: url('images/stage2-horseback/nomad-riders-peaks2.jpeg');">
+                <div class="stage-overlay">
+                    <div class="stage-content">
+                        <span class="stage-label">Stage 2</span>
+                        <h2 class="stage-title">Torres del Paine</h2>
+                        <p class="stage-location">3-Day Horseback Riding Expedition</p>
+                        <p class="stage-dates">March 11 – 14, 2025</p>
+                        <p class="stage-description">
+                            Three-day horseback ride through Torres del Paine National Park. 
+                            Glamping accommodations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stage-gallery">
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/stage2-horseback/nomad-riders-peaks.jpeg" alt="Mountain peaks of Torres del Paine" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/stage2-horseback/nomad-riders-stays.jpeg" alt="Torres del Paine peaks landscape" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/stage2-horseback/nomad-riders-glamping-domes.avif" alt="Luxury glamping domes" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stage 3: Explora Resort -->
+    <section id="explora" class="stage-section">
+        <div class="stage-hero">
+            <div class="stage-image" style="background-image: url('images/stage3-explora/explora-views.jpeg');">
+                <div class="stage-overlay">
+                    <div class="stage-content">
+                        <span class="stage-label">Stage 3</span>
+                        <h2 class="stage-title">Torres del Paine</h2>
+                        <p class="stage-location"><a href="https://www.explora.com/torres-del-paine/" target="_blank" rel="noopener noreferrer" class="location-link">Explora Hotel</a></p>
+                        <p class="stage-dates">March 14 – 16, 2025</p>
+                        <p class="stage-description">
+                            Stay at Explora Torres del Paine. Lakefront location. Spa and guided explorations available.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stage-gallery">
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/stage3-explora/explora-stays.jpeg" alt="Luxury accommodations at Explora" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/stage3-explora/explora-spa.jpeg" alt="Spa facilities at Explora Torres del Paine" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/stage3-explora/explora-torres-del-paine-overview.jpg" alt="Explora Torres del Paine overview" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey Map -->
+    <section id="journey" class="journey-map-section">
+        <div class="container">
+            <h2 class="section-title">The Journey</h2>
+            <p class="intro-text">
+                March 9–16, 2025. Santiago, Chile and Torres del Paine National Park.
+            </p>
+            <div id="journeyMap" class="journey-map"></div>
+            <div class="map-legend">
+                <div class="legend-item">
+                    <span class="legend-icon plane-icon">✈️</span>
+                    <span>Flights</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon horse-icon">🐴</span>
+                    <span>Horseback Expedition</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon location-icon">📍</span>
+                    <span>Destinations</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">I love you, Merry Christmas!</p>
+            <p class="footer-text">-Dan</p>
+            <p class="footer-dates">*pending confirmation of Potato watchers</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox for Gallery Images -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <img class="lightbox-image" id="lightboxImage" src="" alt="">
+        <button class="lightbox-prev" id="lightboxPrev">&#8249;</button>
+        <button class="lightbox-next" id="lightboxNext">&#8250;</button>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="map.js"></script>
+</body>
+</html>
+
