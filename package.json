@@ -1,0 +1,10 @@
+{
+  "name": "mca-vacation-website",
+  "version": "1.0.0",
+  "description": "Patagonia vacation website",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000"
+  }
+}
+
