@@ -1,8 +1,13 @@
 // ===================================
 // Christmas Present Unwrapping
 // ===================================
-let tearCount = 0;
-const requiredTears = 8; // Number of taps needed to unwrap
+let swipeCount = 0;
+const requiredSwipes = 3; // Number of swipes needed to unwrap
+let swipeStartX = 0;
+let swipeStartY = 0;
+let swipeEndX = 0;
+let swipeEndY = 0;
+const minSwipeDistance = 50; // Minimum distance in pixels for a swipe
 
 function initPresentWrapper() {
     const presentWrapper = document.getElementById('presentWrapper');
@@ -10,7 +15,7 @@ function initPresentWrapper() {
     
     if (!presentWrapper) return;
     
-    // Check if already unwrapped (optional - remove if you want it every time)
+    // Check if already unwrapped
     const hasUnwrapped = sessionStorage.getItem('presentUnwrapped');
     if (hasUnwrapped) {
         presentWrapper.classList.add('hidden');
@@ -23,49 +28,74 @@ function initPresentWrapper() {
     // Hide body overflow while wrapper is visible
     document.body.style.overflow = 'hidden';
     
-    // Create tear effect on click/tap
-    function createTear(event) {
-        const x = event.clientX || (event.touches && event.touches[0].clientX) || window.innerWidth / 2;
-        const y = event.clientY || (event.touches && event.touches[0].clientY) || window.innerHeight / 2;
+    // Handle touch start
+    function handleTouchStart(e) {
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+    }
+    
+    // Handle touch end and detect swipe
+    function handleTouchEnd(e) {
+        swipeEndX = e.changedTouches[0].clientX;
+        swipeEndY = e.changedTouches[0].clientY;
         
-        // Create tear mark
-        const tearMark = document.createElement('div');
-        tearMark.className = 'tear-mark';
-        tearMark.style.left = (x - 50) + 'px';
-        tearMark.style.top = (y - 50) + 'px';
-        wrappingPaper.appendChild(tearMark);
+        const deltaX = swipeEndX - swipeStartX;
+        const deltaY = swipeEndY - swipeStartY;
+        const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
         
-        // Create torn paper piece
-        const tear = document.createElement('div');
-        tear.className = 'tear';
-        tear.style.left = (x - 100) + 'px';
-        tear.style.top = (y - 100) + 'px';
+        // Check if it's a valid swipe (minimum distance)
+        if (distance >= minSwipeDistance) {
+            handleSwipe();
+        }
+    }
+    
+    // Handle swipe action
+    function handleSwipe() {
+        swipeCount++;
+        wrappingPaper.classList.add(`swipe-${swipeCount}`);
         
-        const tearPaper = document.createElement('div');
-        tearPaper.className = 'tear-paper';
-        tear.appendChild(tearPaper);
+        // Update hint text
+        const hintText = document.querySelector('.unwrap-hint p');
+        if (hintText && swipeCount < requiredSwipes) {
+            hintText.textContent = `${requiredSwipes - swipeCount} more swipe${requiredSwipes - swipeCount > 1 ? 's' : ''} to unwrap`;
+        }
         
-        wrappingPaper.appendChild(tear);
-        
-        // Remove tear element after animation
-        setTimeout(() => {
-            tear.remove();
-            tearMark.remove();
-        }, 800);
-        
-        tearCount++;
-        
-        // Check if enough tears to reveal
-        if (tearCount >= requiredTears) {
+        // Check if enough swipes to reveal
+        if (swipeCount >= requiredSwipes) {
             revealPresent();
         }
     }
     
-    // Handle click and touch events
-    wrappingPaper.addEventListener('click', createTear);
-    wrappingPaper.addEventListener('touchend', function(e) {
-        e.preventDefault();
-        createTear(e);
+    // Add touch event listeners
+    wrappingPaper.addEventListener('touchstart', handleTouchStart, { passive: true });
+    wrappingPaper.addEventListener('touchend', handleTouchEnd, { passive: true });
+    
+    // Also support mouse drag for desktop testing (optional)
+    let isDragging = false;
+    wrappingPaper.addEventListener('mousedown', (e) => {
+        isDragging = false;
+        swipeStartX = e.clientX;
+        swipeStartY = e.clientY;
+    });
+    
+    wrappingPaper.addEventListener('mousemove', (e) => {
+        if (e.buttons === 1) {
+            isDragging = true;
+        }
+    });
+    
+    wrappingPaper.addEventListener('mouseup', (e) => {
+        if (isDragging) {
+            swipeEndX = e.clientX;
+            swipeEndY = e.clientY;
+            const deltaX = swipeEndX - swipeStartX;
+            const deltaY = swipeEndY - swipeStartY;
+            const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+            
+            if (distance >= minSwipeDistance) {
+                handleSwipe();
+            }
+        }
     });
     
     function revealPresent() {
